@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# env inventory and personal files
+env_inventory/
+*.xlsx
+*.xlsm
+.DS_Store
+# VS Code
+.vscode/
+# macOS
+*.icloud
