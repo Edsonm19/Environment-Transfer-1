@@ -1,0 +1,17 @@
+date,athlete_name,team,sessions,total_duration,total_player_load,average_player_load,total_distance_m,total_hsr_m
+2026-05-01,Chris Young,First Team,1,80,610,610.0,6900,500
+2026-05-01,Edson Mhlanga,First Team,1,75,520,520.0,6200,420
+2026-05-01,Jalen Price,Academy,1,65,430,430.0,5200,280
+2026-05-01,Marcus Reed,First Team,1,70,490,490.0,5800,390
+2026-05-02,Chris Young,First Team,1,70,500,500.0,5900,360
+2026-05-02,Edson Mhlanga,First Team,1,65,460,460.0,5400,310
+2026-05-02,Jalen Price,Academy,1,55,360,360.0,4400,220
+2026-05-02,Marcus Reed,First Team,1,60,430,430.0,5100,290
+2026-05-03,Chris Young,First Team,1,40,250,250.0,3100,110
+2026-05-03,Edson Mhlanga,First Team,1,45,280,280.0,3400,140
+2026-05-03,Jalen Price,Academy,1,35,190,190.0,2600,80
+2026-05-03,Marcus Reed,First Team,1,45,210,210.0,1200,0
+2026-05-04,Chris Young,First Team,1,90,830,830.0,10100,820
+2026-05-04,Edson Mhlanga,First Team,1,90,780,780.0,9800,760
+2026-05-04,Jalen Price,Academy,1,85,690,690.0,9100,700
+2026-05-04,Marcus Reed,First Team,1,72,690,690.0,8200,610

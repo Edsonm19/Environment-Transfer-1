@@ -1,0 +1,162 @@
+-- ===============================================================
+-- DAY 10 — SQL Joins, Filtering, and Athlete Database Queries
+-- Session-RPE Database
+-- Your Answers Needed (Hints Included)
+-- ===============================================================
+
+
+-- ---------------------------------------------------------------
+-- A. CREATE TABLES
+-- ---------------------------------------------------------------
+
+-- 👉 Create athletes table
+-- Columns: athlete_id (INT), name (TEXT), position (TEXT)
+-- HINT: athlete_id should be the PRIMARY KEY
+
+    -- YOUR CODE HERE
+
+CREATE TABLE athletes (                     
+    athlete_id INT Primary KEY,
+    name TEXT, 
+    position TEXT
+);
+
+-- 👉 Create sessions table
+-- Columns: session_id (INT), athlete_id (INT), date (TEXT),
+--          session_type (TEXT), rpe (INT), duration_min (INT)
+-- HINT: athlete_id here should reference athletes
+
+    -- YOUR CODE HERE
+
+
+CREATE TABLE sessions (
+    session_id INT Primary KEY,
+    athlete_id INT,
+    date TEXT,
+    session_type TEXT,
+    rpe INT,
+    duration_min INT,
+    FOREIGN KEY (athlete_id) REFERENCES athletes(athlete_id)
+)
+
+-- ---------------------------------------------------------------
+-- B. INSERT DATA (SESSION-RPE DATABASE)
+-- ---------------------------------------------------------------
+
+-- 👉 Insert at least 5 athletes (GK, DEF, MID, FWD)
+-- HINT: athlete_id must be unique
+    -- YOUR DATA HERE
+;
+
+INSERT INTO athletes VALUES
+    (1, 'Brenden Nave', 'GK'),
+    (2, 'Alex Morgan', 'FWD'),
+    (3, 'Megan Rapinoe', 'MID'),
+    (4, 'Lucy Bronze', 'DEF'),
+    (5, 'Sam Kerr', 'FWD')
+;
+
+
+-- 👉 Insert training sessions
+-- HINT: Multiple sessions per athlete, different session types
+-- session_type examples: 'Training', 'Game', 'Lift'
+
+    -- YOUR DATA HERE
+
+
+INSERT INTO sessions VALUES 
+    (1, 1, '2024-06-01', 'Training', 6, 90),
+    (2, 1, '2024-06-03', 'Game', 8, 110),
+    (3, 2, '2024-06-01', 'Training', 7, 85),
+    (4, 2, '2024-06-04', 'Lift', 5, 60),
+    (5, 3, '2024-06-02', 'Game', 9, 100),
+    (6, 4, '2024-06-03', 'Training', 6, 95),
+    (7, 5, '2024-06-04', 'Game', 8, 105)
+    ;
+
+
+
+-- ---------------------------------------------------------------
+-- C. BASIC FILTERING (WHERE)
+-- ---------------------------------------------------------------
+
+-- 👉 Select all sessions with RPE >= 7
+-- HINT: WHERE clause
+
+-- YOUR CONDITION HERE
+
+SELECT * FROM sessions WHERE rpe >=7;
+
+-- 👉 Select all GAME sessions only
+
+-- YOUR CONDITION HERE
+
+SELECT * FROM sessions WHERE session_type = 'Game';
+
+-- ---------------------------------------------------------------
+-- D. CALCULATE SESSION LOAD
+-- ---------------------------------------------------------------
+
+-- Session Load = RPE × duration_min
+
+-- 👉 Create a query that returns:
+-- athlete_id, date, session_type, rpe, duration_min, session_load
+-- HINT: arithmetic inside SELECT
+SELECT
+athlete_id, date, session_type, rpe, duration_min,
+    (rpe * duration_min) AS session_load
+FROM sessions
+;
+
+
+-- ---------------------------------------------------------------
+-- E. JOIN ATHLETES + SESSIONS
+-- ---------------------------------------------------------------
+
+-- 👉 Join athletes and sessions
+-- Return: name, position, date, session_type, session_load
+-- HINT: JOIN ON athlete_id
+SELECT
+    a.name, a.position, s.date, s.session_type, 
+    (s.rpe * s.duration_min) AS session_load 
+FROM athletes a
+JOIN sessions s
+    ON a.athlete_id = s.athlete_id;
+
+
+-- ---------------------------------------------------------------
+-- F. WEEKLY LOAD SUMMARY
+-- ---------------------------------------------------------------
+
+-- 👉 Calculate total load per athlete
+-- Return: name, SUM(session_load)
+-- HINT: GROUP BY name
+SELECT
+    a.name, (SUM(s.rpe * s.duration_min)) AS total_load
+FROM athletes a
+JOIN sessions s
+    ON a.athlete_id = s.athlete_id
+GROUP BY
+    a.name;
+
+
+-- ---------------------------------------------------------------
+-- G. HIGH-RISK LOAD QUERY (SPORT SCIENCE QUESTION)
+-- ---------------------------------------------------------------
+
+-- 👉 Identify athletes with total load > threshold
+-- HINT: use HAVING
+SELECT
+    a.name, (SUM (s.rpe * s.duration_min)) AS total_load
+FROM athletes a
+JOIN sessions s
+    ON a.athlete_id = s.athlete_id
+GROUP BY
+    a.name
+HAVING
+    total_load > 850;
+
+
+-- ---------------------------------------------------------------
+-- END OF DAY 10
+-- ---------------------------------------------------------------

@@ -1,0 +1,17 @@
+athlete_name,team,date,day_type,session_type,duration_min,player_load,total_distance_m,hsr_m
+Edson Mhlanga,First Team,2026-05-01,MD-3,Training,75,520,6200,420
+Edson Mhlanga,First Team,2026-05-02,MD-2,Training,65,460,5400,310
+Edson Mhlanga,First Team,2026-05-03,MD-1,Training,45,280,3400,140
+Edson Mhlanga,First Team,2026-05-04,MD,Match,90,780,9800,760
+Chris Young,First Team,2026-05-01,MD-3,Training,80,610,6900,500
+Chris Young,First Team,2026-05-02,MD-2,Training,70,500,5900,360
+Chris Young,First Team,2026-05-03,MD-1,Training,40,250,3100,110
+Chris Young,First Team,2026-05-04,MD,Match,90,830,10100,820
+Marcus Reed,First Team,2026-05-01,MD-3,Training,70,490,5800,390
+Marcus Reed,First Team,2026-05-02,MD-2,Training,60,430,5100,290
+Marcus Reed,First Team,2026-05-03,MD-1,Lift,45,210,1200,0
+Marcus Reed,First Team,2026-05-04,MD,Match,72,690,8200,610
+Jalen Price,Academy,2026-05-01,MD-3,Training,65,430,5200,280
+Jalen Price,Academy,2026-05-02,MD-2,Training,55,360,4400,220
+Jalen Price,Academy,2026-05-03,MD-1,Training,35,190,2600,80
+Jalen Price,Academy,2026-05-04,MD,Match,85,690,9100,700
